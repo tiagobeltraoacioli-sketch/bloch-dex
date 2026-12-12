@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-or-later
 pragma solidity ^0.8.24;
 
 // The multichain package's opening of a pool on a public chain (docs/MULTICHAIN-DEPLOY.md, "Opening a pool").

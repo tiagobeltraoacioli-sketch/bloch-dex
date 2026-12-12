@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-or-later
 pragma solidity ^0.8.24;
 import {TestBase} from "./TestBase.sol";
 import {WBLCH} from "../contracts/assets/WBLCH.sol";

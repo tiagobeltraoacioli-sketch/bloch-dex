@@ -24,7 +24,7 @@ L2G=$(bk 8 address)
 ESIGNERS="[$(awk '{print $1}' "$WORK/eth-signers.txt" | paste -sd, -)]"
 LSIGNERS="[$(awk '{print $1}' "$WORK/l2-signers.txt" | paste -sd, -)]"
 cat > "$BRIDGE_SRC/solidity-tests/MockUsdc144.sol" <<'SOL'
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-or-later
 pragma solidity ^0.8.0;
 // Agent 144 rehearsal stand-in for USDC (6 decimals). Scratch copy only.
 contract MockUsdc144 {

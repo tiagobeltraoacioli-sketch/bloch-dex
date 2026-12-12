@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-or-later
 pragma solidity ^0.8.24;
 
 // Review R328-1, the attacker's side. NOT part of the DEX and never deployed by the package: a test and rehearsal
