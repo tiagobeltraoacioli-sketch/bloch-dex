@@ -78,8 +78,8 @@ refuses to broadcast if one is ever set back to `TBD-owner`.
 | BNB Smart Chain's "USDC" | Listed, as **"USDC (Binance-Peg)"** with a note that Circle does not issue it (2.6) | `deployments/bnb-smart-chain/chain.json` |
 
 What only the owner can still do: sign the fee-address message (2.2), fund the depositing account and send
-the transactions of section 8, and write the copyright holder's name into the licence files
-(`docs/LICENSING.md` section 5).
+the transactions of section 8. (The copyright holder's name is in the licence files since 2026-11-17:
+`docs/LICENSING.md` section 5.)
 
 **Why first deposits are never open here (review R309-MC-1).** On a public chain a factory whose first deposits
 are open lets anyone open the owner's pool first, with dust, at a false price; the owner's deposit then pairs its
@@ -1090,17 +1090,20 @@ endpoint answered one trial with a rate limit (HTTP 429); the run of record pass
    CREATE2 route, uncapped pools, and public-chain conditions (searchers, front-running, permissionless pair
    creation with any token) were not what the audit looked at. The reviewer of this round reviews the package,
    which is not an audit.
-5. **Licence.** Established and corrected on 2026-11-17 (`docs/LICENSING.md`). The pair, factory, LP token, the
-   two libraries and the router are ports of Uniswap V2, which its publisher licenses under **GPL-3.0-or-later**
-   (read from the publisher's own `package.json` and `LICENSE`). That licence therefore governs `contracts/`,
-   `script/` and `test/`; the frontend, the tools and the documents stay MIT. The repository's `LICENSE`,
-   `NOTICE` and `LICENSES/` now say so; the header lines inside the frozen contract files still say MIT and are
-   stated as superseded (they are corrected at the next contract revision). Consequences for the owner: the
-   contracts' source must be available under the GPL to whoever uses them (publish the repository; verify the
-   contracts on each explorer as "GNU GPLv3"); the copyright holder's name is still to be filled in
-   (`docs/LICENSING.md` section 5); and the wallet-connection packages of the Bloch L2 site (Reown AppKit,
-   WalletConnect) are under a commercial-threshold licence, not an open-source one (section 4 of that file). A
-   lawyer should confirm the points listed in its section 6.
+5. **Licence.** Established and corrected on 2026-11-17, revised on 2026-12-11 (`docs/LICENSING.md`). The pair,
+   factory, LP token, the two libraries and the router are ports of Uniswap V2, which its publisher licenses under
+   **GPL-3.0-or-later** (read from the publisher's own `package.json` and `LICENSE`). That licence therefore
+   governs the derived contracts for good, and the other files under `contracts/` as deployed. Since the owner's
+   decision of 2026-12-11, everything else that was written for this project (`script/`, `test/`, the frontend, the
+   tools and the documents) is under **AGPL-3.0-or-later**; before, `script/` and `test/` were under
+   GPL-3.0-or-later and the rest under MIT, and the earlier versions remain available under those terms. The
+   repository's `LICENSE`, `NOTICE` and `LICENSES/` say so; the header lines inside the frozen contract files
+   still say MIT and are stated as superseded (they are corrected at the next contract revision). Consequences for
+   the owner: the contracts' source must be available under the GPL to whoever uses them (publish the repository;
+   verify the contracts on each explorer as "GNU GPLv3"); the copyright holder is Bloch Inc.
+   (`docs/LICENSING.md` section 5); and the wallet-connection packages (Reown AppKit on the Bloch L2 site,
+   WalletConnect on both sites) are under a commercial-threshold licence, not an open-source one (section 4 of
+   that file). A lawyer should confirm the points listed in its section 6.
 6. **The fee address is one key.** Losing it loses the fee for ever; a thief of it takes the accrued shares. On
    Base it delegates to MetaMask's smart-account code, which adds two kinds of signature that can move its funds
    (section 2.3): sign no "permission" or "delegation" with it.

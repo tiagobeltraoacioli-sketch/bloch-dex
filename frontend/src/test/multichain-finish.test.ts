@@ -99,7 +99,7 @@ describe('multichain-finish.mjs', () => {
     expect(page).not.toMatch(/Postern:/);
     const notices = readFileSync(join(dir, 'THIRD-PARTY-NOTICES.txt'), 'utf8');
     expect(notices.split('\n')[2]).toBe(
-      "This page is built from Bloch DEX's own code (MIT License, see the repository's LICENSE) and from the",
+      "This page is built from Bloch DEX's own code (AGPL-3.0-or-later, see the repository's LICENSE) and from the",
     );
     expect(notices).not.toContain('PosternDEX');
     // The image is the one rendered from the committed source, and the record of that rendering holds.

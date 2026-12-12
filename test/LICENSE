@@ -1,4 +1,8 @@
-The files in this directory are licensed under the GNU General Public License, version 3 or (at your option) any
-later version (GPL-3.0-or-later): they import and are compiled with the contracts under contracts/, which derive
-from Uniswap V2 (GPL-3.0-or-later). Full text: ../LICENSES/GPL-3.0-or-later.txt. See ../LICENSE and
-../docs/LICENSING.md. Copyright (c) 2026 Bloch Inc.
+The files in this directory are licensed under the GNU Affero General Public License, version 3 or (at your
+option) any later version (AGPL-3.0-or-later). Full text: ../LICENSES/AGPL-3.0-or-later.txt. They were written
+for this project; they import and are compiled with the contracts under contracts/, which are under
+GPL-3.0-or-later (most of them derive from Uniswap V2), as section 13 of both licences allows. Two paths are
+excepted and stay under GPL-3.0-or-later, byte for byte: mocks/RehearsalMultisig.sol (as deployed on devnet4)
+and vendor/bridge-v3/ (vendored copies of the bridge token sources). See ../LICENSE, ../NOTICE and
+../docs/LICENSING.md. Copyright (c) 2026 Bloch Inc. Versions of this directory published before this statement
+were under GPL-3.0-or-later (../LICENSES/GPL-3.0-or-later.txt) and remain available under it.

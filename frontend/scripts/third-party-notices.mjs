@@ -52,7 +52,7 @@ const noText = unique.filter((p) => p.texts.length === 0);
 const lines = [
   "THIRD-PARTY NOTICES",
   "",
-  "This page is built from PosternDEX's own code (MIT License, see the repository's LICENSE) and from the",
+  "This page is built from PosternDEX's own code (AGPL-3.0-or-later, see the repository's LICENSE) and from the",
   "third-party packages listed below, each under its own licence. The list is every non-development package of",
   "the build's lockfile: a superset of what a given build contains.",
   "",

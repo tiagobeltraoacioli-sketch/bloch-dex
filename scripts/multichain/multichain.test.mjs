@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createRequire } from "node:module";
@@ -974,19 +974,19 @@ test("licensing: no unfilled template, the GPL governs the contracts, the fronte
   const read = (path) => readFileSync(join(ROOT, path), "utf8");
   const license = read("LICENSE");
   assert.ok(!/<year>|<copyright holders>/.test(license), "the MIT template's placeholders are gone");
-  assert.match(license, /contracts\/ {2}script\/ {2}test\/ +GPL-3\.0-or-later/);
+  assert.match(license, /\n {2}contracts\/ +GPL-3\.0-or-later +LICENSES\/GPL-3\.0-or-later\.txt\n[\s\S]*\n {2}everything else \(script\/, test\/, +AGPL-3\.0-or-later +LICENSES\/AGPL-3\.0-or-later\.txt\n/);
   assert.match(license, /where that line and this file differ, this file governs/);
-  // Owner decision 2026-11-17: the copyright holder is "Bloch Inc." (was the placeholder TBD-owner). Every file that
-  // names the holder carries the owner's exact line and none still carries the placeholder.
+  // Owner decisions: 2026-11-17, the copyright holder is "Bloch Inc." (was the placeholder TBD-owner); 2026-12-11, first-party
+  // code is AGPL-3.0-or-later. Every file that names the holder carries the owner's exact line and none the placeholder.
   for (const path of ["LICENSE", "NOTICE", "LICENSES/MIT.txt", "frontend/LICENSE", "scripts/LICENSE", "script/LICENSE", "test/LICENSE"]) {
     assert.match(read(path), /Copyright \(c\) 2026 Bloch Inc\./, `${path} names the copyright holder`);
     assert.ok(!/TBD-owner/.test(read(path)), `${path} has no unfilled holder`);
   }
-  assert.match(read("LICENSES/GPL-3.0-or-later.txt"), /GNU GENERAL PUBLIC LICENSE\s+Version 3, 29 June 2007/);
+  for (const [name, title] of [["GPL", /GNU GENERAL PUBLIC LICENSE\s+Version 3, 29 June 2007/], ["AGPL", /GNU AFFERO GENERAL PUBLIC LICENSE\s+Version 3, 19 November 2007/]]) assert.match(read(`LICENSES/${name}-3.0-or-later.txt`), title);
   assert.match(read("NOTICE"), /Uniswap V2 Core[\s\S]*GPL-3\.0-or-later[\s\S]*Uniswap V2 Periphery/);
-  for (const path of ["script/LICENSE", "test/LICENSE"]) assert.match(read(path), /GPL-3\.0-or-later/);
-  for (const path of ["frontend/LICENSE", "scripts/LICENSE"]) assert.match(read(path), /MIT License/);
-  assert.equal(JSON.parse(read("frontend/package.json")).license, "MIT");
+  for (const path of ["script/LICENSE", "test/LICENSE", "frontend/LICENSE", "scripts/LICENSE"]) assert.match(read(path), /\(AGPL-3\.0-or-later\)\. Full text: \.\.\/LICENSES\/AGPL-3\.0-or-later\.txt/);
+  assert.equal(JSON.parse(read("frontend/package.json")).license, "AGPL-3.0-or-later");
+  for (const path of ["contracts", "script", "test"].flatMap((dir) => readdirSync(join(ROOT, dir), { recursive: true }).filter((f) => f.endsWith(".sol")).map((f) => `${dir}/${f}`))) assert.equal(read(path).split("\n")[0], `// SPDX-License-Identifier: ${/^(contracts|test\/vendor)\/|^test\/mocks\/RehearsalMultisig\.sol$/.test(path) ? "MIT" : "AGPL-3.0-or-later"}`, `${path}: identifier line (the frozen files of NOTICE sections 1 to 5 keep theirs)`);
   const notices = read("frontend/public/THIRD-PARTY-NOTICES.txt");
   assert.match(notices, /Portions \(c\) 2025 Reown, Inc\. All Rights Reserved/);
   assert.match(notices, /SIL OPEN FONT LICENSE Version 1\.1/i);

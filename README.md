@@ -184,3 +184,13 @@ router may remain unrecoverable.
 
 See [the focused review](docs/SECURITY-REVIEW-2026-09-08.md) for reproduced
 defects, validation evidence and work still required before production.
+
+## Licence
+
+Copyright (c) 2026 Bloch Inc. What was written for this project (the frontend, the tools under `scripts/`, the
+deployment scripts, the tests, the records and the documents) is under the GNU Affero General Public License,
+version 3 or any later version (AGPL-3.0-or-later). The contracts under `contracts/` are under GPL-3.0-or-later:
+most of them are ports of Uniswap V2 and keep that licence, and all of them are frozen byte for byte. `LICENSE`
+has the table of paths, `NOTICE` every excepted path with its reason, and `docs/LICENSING.md` the evidence.
+Versions published earlier under other terms remain available under those terms. No right to use the names,
+logos or marks of the project is granted.

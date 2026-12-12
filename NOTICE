@@ -1,12 +1,24 @@
-PosternDEX
+PosternDEX (its multichain site is named Bloch DEX)
 Copyright (c) 2026 Bloch Inc.
 
-Licences: see LICENSE (which path is under which licence) and docs/LICENSING.md (why).
+Licence: GNU Affero General Public License, version 3 or (at your option) any later version (AGPL-3.0-or-later;
+text in LICENSES/AGPL-3.0-or-later.txt), for everything in this repository that is not excepted below. LICENSE
+holds the table of paths; docs/LICENSING.md holds the reasons and the evidence.
 
-This product includes software derived from the following works.
+A file that carries its own licence identifier line ("SPDX-License-Identifier: ...") is governed by that line; a
+file without one is covered by this notice. The one exception to the first rule: the frozen Solidity files of
+sections 1 to 5 below carry the line "SPDX-License-Identifier: MIT", which is kept byte for byte and does not
+state their licence. For those files LICENSE governs, as it has since 2026-11-17.
+
+This notice governs this version of the repository and later ones. Versions published earlier under other terms
+remain available under those terms. Terms other than the ones stated here come only from Bloch Inc., in writing.
+No right to use the names, logos or marks of the project is granted.
+
+Excepted paths, each with its licence and the reason:
 
 1. Uniswap V2 Core (package @uniswap/v2-core, https://github.com/Uniswap/v2-core)
    Licence: GPL-3.0-or-later (the package's own declaration; its LICENSE file is the GNU GPL version 3).
+   Reason: derived. A work derived from GPL code stays under the GPL; Bloch Inc. cannot relicense it.
    Derived here (Solidity 0.8.24 ports with the changes listed in docs/AUDIT-SCOPE-DEX.md section 3):
      contracts/UniswapV2Pair.sol, contracts/UniswapV2ERC20.sol, contracts/UniswapV2Factory.sol,
      contracts/libraries/Math.sol, contracts/libraries/UQ112x112.sol (both "ported verbatim"),
@@ -15,20 +27,38 @@ This product includes software derived from the following works.
 
 2. Uniswap V2 Periphery (package @uniswap/v2-periphery, https://github.com/Uniswap/v2-periphery)
    Licence: GPL-3.0-or-later (the package's own declaration; its LICENSE file is the GNU GPL version 3).
+   Reason: derived, as in section 1.
    Derived here: contracts/periphery/BDexRouter.sol (from UniswapV2Router02), contracts/periphery/BDexLibrary.sol
    (from UniswapV2Library), contracts/periphery/interfaces/IBDexRouter.sol, IWBLCH.sol.
 
    Changes made in this repository to both works: 2026, see `git log -- contracts` and docs/AUDIT-SCOPE-DEX.md.
 
-The other files under contracts/ (BDexLens.sol, TreasuryFeeCollector.sol, assets/BlochAsset.sol,
-assets/WBLCH.sol) were written for this project. They are compiled and distributed together with the derived
-files and are licensed under GPL-3.0-or-later with them.
+3. The other files under contracts/: contracts/periphery/BDexLens.sol, contracts/TreasuryFeeCollector.sol,
+   contracts/assets/BlochAsset.sol, contracts/assets/WBLCH.sol.
+   Licence: GPL-3.0-or-later, as deployed.
+   Reason: as deployed. These files were written for this project. They are compiled with the derived files into
+   the contracts that deployments are made from (the release candidate whose pair init code hash is pinned in
+   deployments/multichain.json; docs/DEVNET4-REHEARSAL.md and docs/DEVNET4-MAINNET-PROCEDURE.md record devnet4
+   deployments), and the source of a deployed contract is frozen byte for byte, its identifier line included. This
+   version therefore leaves them exactly as they are, under the licence LICENSE has stated for them since
+   2026-11-17. The next version of each of these contracts is under AGPL-3.0-or-later (for WBLCH.sol, see
+   docs/LICENSING.md section 6).
 
-3. Bridge token sources under test/vendor/bridge-v3/ are verbatim copies from the project's own bridge
-   repository, for tests only (test/vendor/bridge-v3/SOURCE.txt).
+4. test/mocks/RehearsalMultisig.sol
+   Licence: GPL-3.0-or-later, as deployed.
+   Reason: as deployed. A test-only stand-in written for this project; it was deployed in the devnet4 rehearsals
+   of 2026-10-16 (docs/DEVNET4-MAINNET-PROCEDURE.md records its addresses and runtime code hash), so its source is
+   kept byte for byte. Its next version is under AGPL-3.0-or-later.
 
-4. The frontend bundles third-party packages, each under its own licence; the list and the licence texts are in
-   frontend/public/THIRD-PARTY-NOTICES.txt. Among them:
+5. test/vendor/bridge-v3/ (SignerMintedToken.sol, BridgedStablecoinV2.sol, BridgedStablecoinV3.sol)
+   Licence: GPL-3.0-or-later here, unchanged.
+   Reason: vendored. Verbatim copies from the project's own bridge repository, for tests only, pinned by commit
+   and SHA-256 in test/vendor/bridge-v3/SOURCE.txt; they are not edited here. A later copy follows the licence of
+   the bridge repository at the commit it is taken from.
+
+6. The frontend bundles third-party packages, each under its own licence; the list and the licence texts are in
+   frontend/public/THIRD-PARTY-NOTICES.txt. The packages are not copied into this repository (a build downloads
+   them). Among them:
      Inter (font), Copyright (c) The Inter Project Authors, SIL Open Font License 1.1 (@fontsource-variable/inter).
      Reown AppKit and WalletConnect: Portions (c) 2025 Reown, Inc. All Rights Reserved (Reown Community License
      Agreement and WalletConnect Community License Agreement; not open-source licences).
